@@ -1,0 +1,3 @@
+.wrap  { display: inline-flex; align-items: center; gap: 6px; }
+.stars { display: flex; align-items: center; gap: 1px; }
+.num   { font-size: 0.78rem; font-weight: 600; color: var(--gold); }

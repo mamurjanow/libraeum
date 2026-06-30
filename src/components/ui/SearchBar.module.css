@@ -1,0 +1,7 @@
+.wrap  { display: flex; align-items: center; gap: 10px; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+.wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.icon  { color: var(--text3); flex-shrink: 0; display: flex; }
+.input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 0.9rem; min-width: 0; }
+.input::placeholder { color: var(--text3); }
+.clear { display: flex; align-items: center; background: none; border: none; color: var(--text3); padding: 2px; transition: color 0.15s; }
+.clear:hover { color: var(--text); }

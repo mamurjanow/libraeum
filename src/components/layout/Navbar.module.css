@@ -1,0 +1,100 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(13,15,20,0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+.logoIcon { display: flex; color: var(--accent); }
+.logoText { font-family: 'Instrument Serif', serif; font-size: 1.3rem; color: var(--text); white-space: nowrap; }
+
+/* Links */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.link {
+  background: none;
+  border: none;
+  padding: 7px 13px;
+  border-radius: 8px;
+  color: var(--text2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.18s, background 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.link:hover  { color: var(--text); background: var(--surface); }
+.active      { color: var(--accent2) !important; background: rgba(124,111,239,0.1) !important; }
+
+.badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+  line-height: 1.5;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 6px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.hamburger:hover { background: var(--surface); }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .hamburger { display: flex; }
+  .links {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px 14px;
+    gap: 2px;
+  }
+  .links.open { display: flex; animation: slideDown 0.2s var(--ease); }
+  .link { padding: 10px 14px; font-size: 0.95rem; }
+}

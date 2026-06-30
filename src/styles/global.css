@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ── TOKENS ──────────────────────────────────────────────────────────── */
+:root {
+  --bg:        #0d0f14;
+  --bg2:       #13161e;
+  --bg3:       #1a1e2a;
+  --bg4:       #1f2335;
+
+  --surface:   rgba(255,255,255,0.04);
+  --surface2:  rgba(255,255,255,0.07);
+  --surface3:  rgba(255,255,255,0.11);
+
+  --border:    rgba(255,255,255,0.09);
+  --border2:   rgba(255,255,255,0.15);
+
+  --text:      #e8eaf0;
+  --text2:     #8b90a0;
+  --text3:     #5a5f72;
+
+  --accent:    #7c6fef;
+  --accent2:   #a89cf5;
+  --accent-glow: rgba(124,111,239,0.25);
+
+  --gold:      #f59e0b;
+  --red:       #ef4444;
+  --green:     #22c55e;
+
+  --r:         16px;
+  --r-sm:      10px;
+  --r-lg:      24px;
+
+  --shadow:    0 4px 20px rgba(0,0,0,0.45);
+  --shadow-lg: 0 16px 56px rgba(0,0,0,0.55);
+  --glow:      0 0 48px rgba(124,111,239,0.18);
+
+  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── RESET ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; font-size: 16px; }
+body  {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img   { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+a  { text-decoration: none; color: inherit; }
+input, textarea, select { font-family: inherit; }
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────────── */
+@keyframes spin      { to { transform: rotate(360deg); } }
+@keyframes fadeUp    { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+@keyframes float     {
+  0%,100% { transform: translateY(0)    rotate(var(--r-float, 0deg)); }
+  50%      { transform: translateY(-14px) rotate(var(--r-float, 0deg)); }
+}
+@keyframes shimmer   {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes slideDown {
+  from { opacity:0; transform:translateY(-10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes pulse     {
+  0%,100% { opacity:1; }
+  50%     { opacity:0.5; }
+}
+
+/* ── UTILITY ─────────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #7c6fef 0%, #a89cf5 50%, #c9beff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.page-enter { animation: fadeUp 0.4s var(--ease) both; }
+
+/* ── SCROLLBAR ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }

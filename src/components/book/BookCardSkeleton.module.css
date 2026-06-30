@@ -1,0 +1,28 @@
+.skel {
+  background: linear-gradient(90deg, var(--bg3) 25%, rgba(255,255,255,0.055) 50%, var(--bg3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.card  { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+.cover { height: 220px; border-radius: var(--r) var(--r) 0 0 !important; }
+.body  { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+.line  { height: 12px; }
+.short { width: 45%; }
+.title { height: 18px; width: 85%; }
+.med   { width: 60%; }
+.long  { width: 92%; }
+
+.btnRow { display: flex; gap: 8px; margin-top: 4px; }
+.btn    { height: 34px; flex: 1; }
+.btnSq  { height: 34px; width: 36px; flex-shrink: 0; }
+
+/* list mode */
+.list       { flex-direction: row; }
+.list .cover { height: auto; min-height: 160px; width: 120px; flex-shrink: 0; border-radius: var(--r) 0 0 var(--r) !important; }
