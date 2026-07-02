@@ -7,6 +7,9 @@ export const PAGES = {
   FAVORITES:"Favorites",
   ABOUT:    "About",
   CONTACT:  "Contact",
+  PROFILE:  "Profile",
+  HISTORY:  "History",
+  READING:  "Reading",
 };
 
 export function useNavigation(initial = PAGES.HOME) {
@@ -32,10 +35,16 @@ export function useNavigation(initial = PAGES.HOME) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
+  const openReading = useCallback((book) => {
+    setPageState((prev) => { setPrevPage(prev); return PAGES.READING; });
+    setSelectedBook(book);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   const goBack = useCallback(() => {
     setPageState(prevPage);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [prevPage]);
 
-  return { page, selectedBook, navigate, openBook, goBack };
+  return { page, selectedBook, navigate, openBook, openReading, goBack };
 }

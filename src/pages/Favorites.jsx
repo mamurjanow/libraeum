@@ -2,18 +2,22 @@ import BookGrid from "../components/book/BookGrid";
 import { HeartIcon } from "../components/ui/Icons";
 import { useFavorites } from "../context/FavoritesContext";
 import { PAGES } from "../hooks/useNavigation";
+import { useLocale } from "../i18n/LocaleContext";
 import styles from "./Favorites.module.css";
 
 export default function Favorites({ books, navigate, openBook }) {
   const { favorites } = useFavorites();
+  const { t } = useLocale();
+
   const favBooks = books.filter((b) => favorites.includes(b.id));
 
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <h1 className={styles.title}>My Favorites</h1>
+        <h1 className={styles.title}>{t("fav_title")}</h1>
+
         <p className={styles.count}>
-          {favBooks.length} saved book{favBooks.length !== 1 ? "s" : ""}
+          {favBooks.length} {t("fav_count")}
         </p>
       </div>
 
@@ -27,17 +31,20 @@ export default function Favorites({ books, navigate, openBook }) {
 }
 
 function EmptyState({ navigate }) {
+  const { t } = useLocale();
+
   return (
     <div className={styles.empty}>
       <div className={styles.emptyIcon}>
         <HeartIcon filled={false} size={48} />
       </div>
-      <h3>No favorites yet</h3>
-      <p>
-        Head to the library and tap the heart icon on any book to save it here.
-      </p>
+
+      <h3>{t("fav_empty_title")}</h3>
+
+      <p>{t("fav_empty_sub")}</p>
+
       <button className={styles.cta} onClick={() => navigate(PAGES.LIBRARY)}>
-        Browse Library
+        {t("fav_browse")}
       </button>
     </div>
   );

@@ -1,0 +1,15 @@
+.grid    { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:14px; }
+.card    { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:22px 16px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; transition:all 0.25s; }
+.unlocked { border-color:rgba(34,197,94,0.35); background:rgba(34,197,94,0.04); }
+.unlocked:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(34,197,94,0.1); }
+.locked   { opacity:0.5; filter:grayscale(1); }
+
+.emojiWrap { position:relative; }
+.emoji     { font-size:2.2rem; line-height:1; display:block; }
+.checkIcon { position:absolute; bottom:-4px; right:-4px; }
+.lockIcon  { position:absolute; bottom:-4px; right:-4px; color:var(--text3); }
+
+.name   { font-size:0.88rem; font-weight:700; color:var(--text); }
+.desc   { font-size:0.75rem; color:var(--text2); line-height:1.5; }
+.status { font-size:0.68rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--text3); padding:3px 8px; border-radius:99px; background:var(--surface); }
+.statusUnlocked { color:#22c55e; background:rgba(34,197,94,0.1); }

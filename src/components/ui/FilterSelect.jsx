@@ -1,7 +1,13 @@
 import { ChevronDownIcon } from "./Icons";
 import styles from "./FilterSelect.module.css";
 
-export default function FilterSelect({ label, value, options, onChange, icon }) {
+export default function FilterSelect({
+  label,
+  value,
+  options,
+  onChange,
+  icon,
+}) {
   return (
     <div className={`${styles.wrap} ${value ? styles.active : ""}`}>
       {icon && <span className={styles.icon}>{icon}</span>}
@@ -13,7 +19,9 @@ export default function FilterSelect({ label, value, options, onChange, icon }) 
       >
         <option value="">{label}</option>
         {options.map((o) => (
-          <option key={o} value={o}>{o}</option>
+          <option key={o} value={o}>
+            {o}
+          </option>
         ))}
       </select>
       <ChevronDownIcon />

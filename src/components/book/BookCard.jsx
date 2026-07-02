@@ -3,11 +3,13 @@ import { HeartIcon, BookIcon, ArrowIcon } from "../ui/Icons";
 import StarRating from "../ui/StarRating";
 import { useFavorites } from "../../context/FavoritesContext";
 import styles from "./BookCard.module.css";
+import { useLocale } from "../../i18n/LocaleContext";
 
 export default function BookCard({ book, onView, listView = false }) {
   const { isFavorite, toggle } = useFavorites();
   const [imgErr, setImgErr] = useState(false);
   const fav = isFavorite(book.id);
+  const { t } = useLocale();
 
   return (
     <article className={`${styles.card} ${listView ? styles.list : ""}`}>
@@ -40,18 +42,22 @@ export default function BookCard({ book, onView, listView = false }) {
         <h3 className={styles.title} onClick={() => onView(book)}>
           {book.title}
         </h3>
-        <p className={styles.author}>by {book.author}</p>
+        <p className={styles.author}>
+          {t("author")} {book.author}
+        </p>
         <p className={styles.desc}>{book.short}</p>
 
         <div className={styles.actions}>
           <button className={styles.viewBtn} onClick={() => onView(book)}>
-            View Details <ArrowIcon size={15} />
+            {t("view_details")} <ArrowIcon size={15} />
           </button>
           <button
             className={`${styles.favBtn} ${fav ? styles.favActive : ""}`}
             onClick={() => toggle(book.id)}
-            aria-label={fav ? "Remove from favorites" : "Add to favorites"}
-            title={fav ? "Remove from favorites" : "Save to favorites"}
+            aria-label={
+              fav ? t("remove_from_favorites") : t("add_to_favorites")
+            }
+            title={fav ? t("remove_from_favorites") : t("saved_to_favorites")}
           >
             <HeartIcon filled={fav} size={16} />
           </button>

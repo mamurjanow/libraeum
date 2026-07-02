@@ -705,14 +705,34 @@ export const CATEGORIES = [...new Set(BOOKS.map((b) => b.category))].sort();
 export const AUTHORS = [...new Set(BOOKS.map((b) => b.author))].sort();
 
 export const CATEGORY_META = {
-  Fiction:          { emoji: "📖", color: "hsl(210, 70%, 55%)" },
-  "Self-Help":      { emoji: "💡", color: "hsl(45,  70%, 55%)" },
-  "Science Fiction":{ emoji: "🚀", color: "hsl(270, 70%, 60%)" },
-  Dystopia:         { emoji: "🌑", color: "hsl(0,   60%, 50%)" },
-  History:          { emoji: "🏛️", color: "hsl(30,  65%, 50%)" },
-  Classic:          { emoji: "📜", color: "hsl(150, 55%, 45%)" },
-  Finance:          { emoji: "💰", color: "hsl(120, 55%, 45%)" },
-  Memoir:           { emoji: "✍️", color: "hsl(330, 60%, 55%)" },
-  Fantasy:          { emoji: "🐉", color: "hsl(285, 65%, 58%)" },
-  Mystery:          { emoji: "🔎", color: "hsl(195, 60%, 48%)" },
+  Fiction: {
+    color: "#5B8DEF",
+  },
+  "Self-Help": {
+    color: "#F59E0B",
+  },
+  "Science Fiction": {
+    color: "#8B5CF6",
+  },
+  Dystopia: {
+    color: "#374151",
+  },
+  History: {
+    color: "#B45309",
+  },
+  Classic: {
+    color: "#0F766E",
+  },
+  Finance: {
+    color: "#16A34A",
+  },
+  Memoir: {
+    color: "#EC4899",
+  },
+  Fantasy: {
+    color: "#7C3AED",
+  },
+  Mystery: {
+    color: "#DC2626",
+  },
 };
